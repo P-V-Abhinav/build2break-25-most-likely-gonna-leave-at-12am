@@ -34,7 +34,7 @@ except ImportError:
     class ImageSanitizer:
         def sanitize(self, data): return data
 
-from config import SECURITY_CONFIG
+from src.config import SECURITY_CONFIG
 
 logger = structlog.get_logger(__name__)
 

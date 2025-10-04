@@ -8,8 +8,8 @@ import json
 import argparse
 
 # Direct imports - all files in same directory
-from content_extractor import ContentExtractor
-from script_writer import ScriptWriter, ScriptStyle
+from src.content_extractor import ContentExtractor
+from src.script_writer import ScriptWriter, ScriptStyle
 import structlog
 
 structlog.configure(
@@ -142,7 +142,7 @@ class AIDirectorSystem:
             
             print("\n🎥 Next Steps:")
             print(f"   python visuals_maker.py {output_path} --fps 15")
-            print(f"   python video_assembler.py {output_path}")
+            print(f"   python src/video_assembler.py {output_path}")
             
             return {
                 'success': True,
@@ -179,7 +179,7 @@ Examples:
     
     if not os.path.exists(args.pdf_file):
         print(f"\n❌ Error: PDF not found: {args.pdf_file}")
-        print("\n💡 First create test PDFs: python a.py")
+        print("\n💡 First create test PDFs: python setup/test_generate.py")
         sys.exit(1)
     
     director = AIDirectorSystem()

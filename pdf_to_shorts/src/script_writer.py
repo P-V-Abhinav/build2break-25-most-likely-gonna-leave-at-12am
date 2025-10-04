@@ -28,7 +28,7 @@ from textstat import flesch_reading_ease
 # Import security components
 class TextSanitizer:
     def sanitize(self, text): return text if text else ""
-from config import (
+from src.config import (
     MODEL_CONFIG, 
     SECURITY_CONFIG, 
     SCRIPT_CONFIG,
