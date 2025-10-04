@@ -1,0 +1,44 @@
+# PDF Processing Libraries
+PyMuPDF==1.23.8
+pdfplumber==0.10.3
+pypdf==3.17.4
+pikepdf==8.10.1
+
+# AI/ML Libraries
+transformers==4.36.0
+torch>=2.0.0
+nltk>=3.8.1
+textstat>=0.7.3
+
+# Image Processing
+Pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Audio Processing
+gtts>=2.4.0
+pydub>=0.25.1
+
+# PDF Generation
+reportlab>=4.0.0
+
+# Security & Sanitization
+python-magic>=0.4.27
+bleach>=6.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Configuration & Environment
+python-dotenv>=1.0.0
+
+# Logging & Utilities
+structlog>=23.2.0
+tenacity>=8.2.3
+psutil>=5.9.0
+
+# Standard library modules (no installation needed):
+# os, sys, time, json, argparse, re, random, hashlib
+# typing, dataclasses, enum, warnings, collections
+# contextlib, datetime, threading, signal, tempfile
+# pathlib, subprocess, platform, html, urllib.parse, io

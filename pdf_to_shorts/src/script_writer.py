@@ -8,7 +8,7 @@ import re
 import json
 import random
 import hashlib
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, asdict
 from enum import Enum
 import warnings
@@ -22,10 +22,8 @@ from transformers import (
     GPT2Tokenizer,
     pipeline
 )
-import torch
 import nltk
-from sentence_transformers import SentenceTransformer
-from textstat import flesch_reading_ease, flesch_kincaid_grade
+from textstat import flesch_reading_ease
 
 # Import security components
 class TextSanitizer:

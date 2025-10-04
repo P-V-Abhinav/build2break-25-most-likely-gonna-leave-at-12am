@@ -6,7 +6,6 @@ import sys
 import time
 import json
 import argparse
-from pathlib import Path
 
 # Direct imports - all files in same directory
 from content_extractor import ContentExtractor

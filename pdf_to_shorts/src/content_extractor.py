@@ -7,22 +7,16 @@ import os
 import re
 import json
 import hashlib
-import tempfile
-from pathlib import Path
-from typing import Dict, List, Tuple, Optional, Any
+from typing import Dict, List, Any
 from dataclasses import dataclass, asdict
 from collections import defaultdict
 import warnings
-import io
 warnings.filterwarnings("ignore")
 
 import fitz  # PyMuPDF
 import pdfplumber
 from pypdf import PdfReader
 import pikepdf
-from PIL import Image
-import numpy as np
-import cv2
 import structlog
 
 class TextSanitizer:
