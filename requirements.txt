@@ -1,0 +1,23 @@
+# PDF Processing
+PyMuPDF>=1.23.0
+
+# API Requests
+requests>=2.31.0
+
+# Audio Generation
+gtts>=2.5.0
+pydub>=0.25.1
+
+# Video Generation & Recording
+playwright>=1.40.0
+opencv-python>=4.8.0
+
+# Image Processing
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Logging
+structlog>=23.2.0
+
+# PDF Creation (for test files)
+reportlab>=4.0.0
