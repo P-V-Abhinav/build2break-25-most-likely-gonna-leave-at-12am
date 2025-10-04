@@ -62,7 +62,7 @@ MODEL_CONFIG = {
         "max_tokens": 512,
         "chunk_size": 1000,
     },
-    "script_generation": {  # Updated for ScriptWriter
+    "script_generation": {
         "model": "google/flan-t5-base",
         "max_length": 100,
         "temperature": 0.7,
@@ -70,7 +70,7 @@ MODEL_CONFIG = {
         "do_sample": True,
         "num_beams": 3
     },
-    "summarization": {  # New for ScriptWriter
+    "summarization": {
         "model": "facebook/bart-large-cnn",
         "max_length": 150,
         "min_length": 30,
@@ -95,7 +95,7 @@ VIDEO_CONFIG = {
     "codec": "libx264",
     "audio_codec": "aac",
     "bitrate": "5000k",
-    "max_video_duration_seconds": 60,  # Add this for ScriptWriter
+    "max_video_duration_seconds": 60,
 }
 
 # Logging Configuration
@@ -130,7 +130,7 @@ DEFENSE_CONFIG = {
     "checkpoint_frequency": 5,
 }
 
-# ScriptWriter Configuration (new section)
+# ScriptWriter Configuration
 SCRIPT_CONFIG = {
     "target_duration": 60,  # Target video duration in seconds
     "words_per_second": 2.5,  # Average narration speed
@@ -211,7 +211,106 @@ SCRIPT_CONFIG = {
     }
 }
 
-# Doodle Styles Configuration (new)
+# Visual Metaphor Database - Maps concepts to doodle descriptions
+VISUAL_METAPHORS = {
+    # Abstract concepts
+    "growth": "arrow pointing upward with plant sprouting",
+    "decline": "downward trending line with falling leaves",
+    "increase": "stacking blocks getting higher",
+    "decrease": "melting ice cream cone",
+    
+    # Connections & relationships
+    "connection": "dots connecting with lines forming network",
+    "relationship": "puzzle pieces fitting together",
+    "collaboration": "hands joining together in circle",
+    "separation": "broken chain links floating apart",
+    
+    # Innovation & creativity
+    "innovation": "lightbulb with gears inside",
+    "idea": "thought bubble with sparkling star inside",
+    "creativity": "painter's palette with colorful splashes",
+    "brainstorm": "cloud with lightning bolts of ideas",
+    
+    # Movement & change
+    "speed": "rocket ship launching with motion lines",
+    "slow": "snail crawling with dotted trail",
+    "transformation": "caterpillar morphing into butterfly",
+    "evolution": "simple shape becoming complex design",
+    
+    # Complexity & simplicity
+    "complexity": "tangled yarn ball slowly unraveling",
+    "simplicity": "single clean line becoming elegant shape",
+    "chaos": "swirling tornado of scattered objects",
+    "order": "neat rows of aligned objects",
+    
+    # Conflict & harmony
+    "conflict": "two opposing arrows meeting at center",
+    "harmony": "musical notes flowing together smoothly",
+    "tension": "rope being pulled from both ends",
+    "peace": "dove flying with olive branch",
+    
+    # Achievement & obstacles
+    "balance": "scale with equal weights on both sides",
+    "breakthrough": "wall crumbling to reveal light",
+    "obstacle": "large rock blocking path with detour",
+    "solution": "maze with highlighted path to exit",
+    "success": "flag planted on mountain peak",
+    "failure": "house of cards collapsing",
+    
+    # Research & analysis
+    "research": "magnifying glass examining details",
+    "analysis": "pie chart being drawn and labeled",
+    "data": "bar charts growing and shrinking",
+    "discovery": "treasure chest opening with glow",
+    
+    # Time & resources
+    "time": "clock hands spinning rapidly forward",
+    "deadline": "hourglass with sand running out",
+    "money": "coins stacking up then multiplying",
+    "cost": "price tag with dollar sign",
+    
+    # Technology & digital
+    "technology": "circuit board with flowing electrons",
+    "digital": "binary code transforming into image",
+    "network": "connected nodes spreading outward",
+    "algorithm": "flowchart with branching paths",
+    
+    # Nature & environment
+    "nature": "tree growing from seed to full size",
+    "environment": "globe with protective hands around it",
+    "energy": "sun rays radiating outward",
+    "cycle": "circular arrows showing continuous loop",
+    
+    # Communication
+    "communication": "speech bubbles exchanging between figures",
+    "message": "paper airplane flying to target",
+    "broadcast": "radio waves emanating from tower",
+    "feedback": "boomerang returning to sender",
+    
+    # Business & economy
+    "profit": "upward trending arrow with dollar sign",
+    "loss": "downward arrow breaking through floor",
+    "investment": "seedling growing into money tree",
+    "market": "balance scale with supply and demand",
+    
+    # Learning & education
+    "learning": "book opening with light shining out",
+    "knowledge": "head silhouette filling with stars",
+    "teaching": "candle lighting other candles",
+    "practice": "target with arrows getting closer to bullseye",
+    
+    # Emotions & psychology
+    "happiness": "smiling sun with radiating warmth",
+    "sadness": "rain cloud with falling droplets",
+    "fear": "shadow growing larger behind figure",
+    "confidence": "chest expanding with power lines",
+    
+    # Default/fallback
+    "default": "simple stick figure pointing at concept",
+    "unknown": "question mark transforming into exclamation mark",
+}
+
+# Doodle Styles Configuration
 DOODLE_STYLES = {
     "whiteboard": {
         "background_color": "#FFFFFF",
@@ -245,7 +344,7 @@ DOODLE_STYLES = {
     }
 }
 
-# Transition Types (new)
+# Transition Types
 TRANSITION_CONFIG = {
     "available_transitions": [
         "wipe", "draw", "erase", "morph", "zoom",
@@ -255,8 +354,47 @@ TRANSITION_CONFIG = {
     "transition_duration": 0.5  # seconds
 }
 
+# Scene Transitions - More detailed transition configurations
+SCENE_TRANSITIONS = [
+    "fade_in_out",
+    "slide_left",
+    "slide_right",
+    "zoom_in",
+    "zoom_out",
+    "wipe",
+    "dissolve",
+    "draw_in",
+    "erase_out",
+]
+
+# Export Formats
+EXPORT_CONFIG = {
+    "video": {
+        "format": "mp4",
+        "quality": "high",
+        "optimization": "web"
+    },
+    "script": {
+        "format": "json",
+        "include_metadata": True,
+        "pretty_print": True
+    },
+    "visuals": {
+        "format": "svg",
+        "fallback": "png",
+        "resolution": (1080, 1920)
+    }
+}
+
+# Performance Monitoring
+PERFORMANCE_CONFIG = {
+    "enable_profiling": False,
+    "log_execution_time": True,
+    "memory_monitoring": True,
+    "benchmark_mode": False
+}
+
 # Secret Keys (use environment variables in production)
 SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-here")
 API_KEY = os.getenv("API_KEY", "your-api-key-here")
 ENCRYPTION_KEY = os.getenv("ENCRYPTION_KEY", "your-encryption-key-here")
-
