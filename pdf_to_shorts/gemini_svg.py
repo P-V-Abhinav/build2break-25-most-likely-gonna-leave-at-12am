@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 
-GEMINI_API_KEY = "AIzaSyClE_ltlDzUL2CoJxVyZw2y6pohmGQsGko"  # Replace with your actual key
+GEMINI_API_KEY = ""  # Replace with your actual key
 
 
 def generate_svg_with_gemini(narration, duration, scene_num):
