@@ -9,7 +9,7 @@ from gtts import gTTS
 from pydub import AudioSegment
 
 
-def generate_audio(script_json_path, output_dir="audio_output"):
+def generate_audio(script_json_path, output_dir="output_audio"):
     """Generate complete audio track"""
     
     print("\n🎤 Narrator: Generating Audio")

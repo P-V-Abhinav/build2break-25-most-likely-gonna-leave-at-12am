@@ -50,15 +50,17 @@ class VideoAssembler:
         print(f"   Visuals: {visuals_dir}")
         print(f"   Audio: {audio_path}")
         
-        # Check if we have pre-generated visuals
-        visual_exists = os.path.exists(visuals_dir) and os.path.isdir(visuals_dir)
-        audio_exists = os.path.exists(audio_path)
+        # Check if we have the final video from word_visual_generator
+        final_video_path = os.path.join(visuals_dir, "final_gemini_video.mp4")
         
-        if not visual_exists:
+        if os.path.exists(final_video_path):
+            print(f"\n✅ Found final video: {final_video_path}")
+            video_path = final_video_path
+        elif not os.path.exists(visuals_dir) or not os.path.isdir(visuals_dir):
             print(f"\n⚠️  No visuals found, generating simple slides...")
             video_path = self._generate_simple_video(script_data, "temp_video.mp4")
         else:
-            # Use existing visual files
+            # Try to find scene videos (alternative format)
             scene_videos = sorted([
                 os.path.join(visuals_dir, f)
                 for f in os.listdir(visuals_dir)
@@ -67,12 +69,17 @@ class VideoAssembler:
             
             if scene_videos:
                 print(f"\n✅ Found {len(scene_videos)} scene videos")
-                video_path = os.path.join(visuals_dir, "final_gemini_video.mp4")
+                if os.path.exists(final_video_path):
+                    video_path = final_video_path
+                else:
+                    video_path = self._generate_simple_video(script_data, "temp_video.mp4")
             else:
                 print(f"\n⚠️  No scene videos found, generating simple slides...")
                 video_path = self._generate_simple_video(script_data, "temp_video.mp4")
         
         # Combine video and audio
+        audio_exists = os.path.exists(audio_path)
+        
         if audio_exists:
             print(f"\n🔊 Adding audio track...")
             self._add_audio_to_video(video_path, audio_path, output_path)
@@ -105,7 +112,7 @@ class VideoAssembler:
     def _generate_simple_video(self, script_data, output_path):
         """Generate simple slide-based video from script"""
         
-        print(f"\n📽️  Generating simple video from script...")
+        print(f"\n🎞️  Generating simple video from script...")
         
         timeline = script_data.get('timeline', [])
         audio_track = script_data.get('audio_track', {})
@@ -207,29 +214,49 @@ class VideoAssembler:
     def _add_audio_to_video(self, video_path, audio_path, output_path):
         """Combine video and audio using ffmpeg"""
         
+        # Verify audio file exists
+        if not os.path.exists(audio_path):
+            print(f"   ⚠️  Audio file not found: {audio_path}")
+            import shutil
+            shutil.copy(video_path, output_path)
+            return
+        
         try:
-            # Use ffmpeg to combine video and audio
+            # Use ffmpeg to combine video and audio with explicit stream mapping
             cmd = [
                 'ffmpeg',
-                '-i', video_path,
-                '-i', audio_path,
-                '-c:v', 'libx264',  # Video codec
-                '-c:a', 'aac',      # Audio codec
-                '-strict', 'experimental',
-                '-shortest',         # Match shortest duration
-                '-y',               # Overwrite output
+                '-i', video_path,      # Input video
+                '-i', audio_path,      # Input audio
+                '-map', '0:v:0',       # Map video from first input
+                '-map', '1:a:0',       # Map audio from second input
+                '-c:v', 'copy',        # Copy video codec (faster, no re-encoding)
+                '-c:a', 'aac',         # Encode audio as AAC
+                '-b:a', '192k',        # Audio bitrate
+                '-shortest',           # Match shortest duration
+                '-y',                  # Overwrite output
                 output_path
             ]
             
+            print(f"   Running ffmpeg command...")
             result = subprocess.run(cmd, capture_output=True, text=True)
             
             if result.returncode == 0:
                 print(f"   ✅ Audio added successfully")
+                
+                # Verify audio is in output
+                probe_cmd = ['ffprobe', '-v', 'error', '-show_entries', 
+                           'stream=codec_type', '-of', 'csv=p=0', output_path]
+                probe_result = subprocess.run(probe_cmd, capture_output=True, text=True)
+                
+                if 'audio' in probe_result.stdout:
+                    print(f"   ✅ Audio stream verified in output")
+                else:
+                    print(f"   ⚠️  Warning: No audio stream detected in output")
             else:
-                print(f"   ⚠️  ffmpeg warning: {result.stderr[:200]}")
-                # Copy video anyway if ffmpeg had issues
-                import shutil
-                shutil.copy(video_path, output_path)
+                print(f"   ⚠️  ffmpeg error:")
+                print(f"   {result.stderr[:500]}")
+                # Try alternative method
+                self._add_audio_alternative(video_path, audio_path, output_path)
                 
         except FileNotFoundError:
             print(f"   ⚠️  ffmpeg not found, copying video without audio")
@@ -237,6 +264,39 @@ class VideoAssembler:
             shutil.copy(video_path, output_path)
         except Exception as e:
             print(f"   ⚠️  Error adding audio: {e}")
+            import shutil
+            shutil.copy(video_path, output_path)
+    
+    def _add_audio_alternative(self, video_path, audio_path, output_path):
+        """Alternative audio merge method if first one fails"""
+        print(f"   Trying alternative method...")
+        
+        try:
+            cmd = [
+                'ffmpeg',
+                '-i', video_path,
+                '-i', audio_path,
+                '-c:v', 'libx264',
+                '-preset', 'fast',
+                '-crf', '23',
+                '-c:a', 'aac',
+                '-b:a', '192k',
+                '-shortest',
+                '-y',
+                output_path + '.temp.mp4'
+            ]
+            
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            
+            if result.returncode == 0 and os.path.exists(output_path + '.temp.mp4'):
+                os.replace(output_path + '.temp.mp4', output_path)
+                print(f"   ✅ Audio added with alternative method")
+            else:
+                print(f"   ⚠️  Alternative method also failed")
+                import shutil
+                shutil.copy(video_path, output_path)
+        except Exception as e:
+            print(f"   ⚠️  Alternative method error: {e}")
             import shutil
             shutil.copy(video_path, output_path)
     
@@ -329,7 +389,6 @@ def main():
     print(f"\n💡 Next steps:")
     print(f"   - Upload to YouTube Shorts")
     print(f"   - Share on social media")
-    print(f"   - Win the hackathon!")
 
 
 if __name__ == "__main__":
