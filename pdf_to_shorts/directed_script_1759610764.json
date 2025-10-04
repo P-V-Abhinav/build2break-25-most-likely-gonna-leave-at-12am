@@ -1,0 +1,370 @@
+{
+  "version": "1.0",
+  "title": "\ud83d\udcc4 Abstract (cid:0)C(cid:0)o(cid:0)s(cid:0)i(cid:0... \u270f\ufe0f",
+  "duration": 59.99999999999999,
+  "fps": 30,
+  "resolution": "1080x1920",
+  "style": "educational",
+  "timeline": [
+    {
+      "type": "opening",
+      "start": 0,
+      "duration": 3,
+      "content": "Let me explain Key concept: condition in simple terms"
+    },
+    {
+      "type": "scene",
+      "number": 1,
+      "start": 3,
+      "duration": 8.571428571428571,
+      "transition": "slide"
+    },
+    {
+      "type": "scene",
+      "number": 2,
+      "start": 11.571428571428571,
+      "duration": 8.571428571428571,
+      "transition": "pan"
+    },
+    {
+      "type": "scene",
+      "number": 3,
+      "start": 20.142857142857142,
+      "duration": 8.571428571428571,
+      "transition": "zoom"
+    },
+    {
+      "type": "scene",
+      "number": 4,
+      "start": 28.714285714285715,
+      "duration": 8.571428571428571,
+      "transition": "fade"
+    },
+    {
+      "type": "scene",
+      "number": 5,
+      "start": 37.285714285714285,
+      "duration": 8.571428571428571,
+      "transition": "wipe"
+    },
+    {
+      "type": "scene",
+      "number": 6,
+      "start": 45.857142857142854,
+      "duration": 8.571428571428571,
+      "transition": "draw"
+    },
+    {
+      "type": "scene",
+      "number": 7,
+      "start": 54.42857142857142,
+      "duration": 8.571428571428571,
+      "transition": "draw"
+    },
+    {
+      "type": "closing",
+      "start": 62.99999999999999,
+      "duration": 3,
+      "content": "Hope you learned something new!"
+    }
+  ],
+  "audio_track": {
+    "narration": [
+      "Here's an important point: Key concept: condition",
+      "Here's an important point: Key concept: then",
+      "Here's an important point: Key concept: vision",
+      "Here's an important point: Key concept: sugarcrepe",
+      "Here's an important point: Key concept: proof",
+      "Here's an important point: Can we fix it? yes!\nraphikang yuesong gerogiagkioxari pietroperona\ncaliforniainstituteoftechnology\npasadena,ca\nrkang@caltech",
+      "Here's an important point: edu abstract (cid:0)c(cid:0)o(cid:0)s(cid:0)i(cid:0)n(cid:0)e (cid:0) (cid:0)s(cid:0)i(cid:0)m(cid:0)i(cid:0)l(cid:0)a(cid:0)r(cid:0)i(cid:0)y(cid:0)t (cid:0)e(cid:0)d(cid:0)l(cid:0)r(cid:0)m(cid:0)o(cid:0)u(cid:0) (cid:0)o (cid:0) (cid:0) (cid:0) (cid:0)((cid:0)c(cid:0)l(cid:0)p(cid:0))(cid:0)i (cid:0)((cid:0)d(cid:0)c(cid:0)s(cid:0)m(cid:0)) (cid:0)m(cid:0)a(cid:0)i(cid:0)g(cid:0)e(cid:0)p(cid:0)r(cid:0)o(cid:0) (cid:0)m(cid:0)p(cid:0):(cid:0)t (cid:0)r(cid:0)i(cid:0)t(cid:0)b(cid:0)a(cid:0)t(cid:0)u(cid:0)e(cid:0)t (cid:0)e(cid:0)l(cid:0)'(cid:0)e(cid:0)t(cid:0)r(cid:0)a(cid:0)g(cid:0)u(cid:0)"
+    ],
+    "timing": [
+      {
+        "start": 3,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "key"
+        ]
+      },
+      {
+        "start": 11.571428571428571,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "key"
+        ]
+      },
+      {
+        "start": 20.142857142857142,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "key"
+        ]
+      },
+      {
+        "start": 28.714285714285715,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "key"
+        ]
+      },
+      {
+        "start": 37.285714285714285,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "key"
+        ]
+      },
+      {
+        "start": 45.857142857142854,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important"
+        ]
+      },
+      {
+        "start": 54.42857142857142,
+        "duration": 8.571428571428571,
+        "emphasis": [
+          "important",
+          "(cid:0)c(cid:0)o(cid:0)s(cid:0)i(cid:0)n(cid:0)e",
+          "(cid:0)"
+        ]
+      }
+    ]
+  },
+  "visual_track": [
+    {
+      "scene": 1,
+      "description": "text appearing with underline",
+      "start": 3,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 2,
+      "description": "text appearing with underline",
+      "start": 11.571428571428571,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 3,
+      "description": "text appearing with underline",
+      "start": 20.142857142857142,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 4,
+      "description": "text appearing with underline",
+      "start": 28.714285714285715,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 5,
+      "description": "text appearing with underline",
+      "start": 37.285714285714285,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 6,
+      "description": "circuit board",
+      "start": 45.857142857142854,
+      "duration": 8.571428571428571
+    },
+    {
+      "scene": 7,
+      "description": "text appearing with underline",
+      "start": 54.42857142857142,
+      "duration": 8.571428571428571
+    }
+  ],
+  "doodle_track": [
+    {
+      "scene": 1,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 3.0,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 5.857142857142858,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 1,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 8.714285714285715,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 2,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 11.571428571428571,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 14.428571428571429,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 2,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 17.285714285714285,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 3,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 20.142857142857142,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 3,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 23.0,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 3,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 25.857142857142858,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 4,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 28.714285714285715,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 4,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 31.571428571428573,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 4,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 34.42857142857143,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 5,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 37.285714285714285,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 5,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 40.14285714285714,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 43.0,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 6,
+      "step": 1,
+      "instruction": "Start drawing circuit board",
+      "start": 45.857142857142854,
+      "duration": 2.142857142857143
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "instruction": "Add details progressively",
+      "start": 48.0,
+      "duration": 2.142857142857143
+    },
+    {
+      "scene": 6,
+      "step": 3,
+      "instruction": "Complete with emphasis",
+      "start": 50.14285714285714,
+      "duration": 2.142857142857143
+    },
+    {
+      "scene": 6,
+      "step": 4,
+      "instruction": "Add motion or highlight",
+      "start": 52.285714285714285,
+      "duration": 2.142857142857143
+    },
+    {
+      "scene": 7,
+      "step": 1,
+      "instruction": "Write text progressively",
+      "start": 54.42857142857142,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 7,
+      "step": 2,
+      "instruction": "Draw underline below",
+      "start": 57.28571428571428,
+      "duration": 2.857142857142857
+    },
+    {
+      "scene": 7,
+      "step": 3,
+      "instruction": "Add emphasis dots or stars",
+      "start": 60.14285714285714,
+      "duration": 2.857142857142857
+    }
+  ],
+  "metadata": {
+    "word_count": 71,
+    "readability_score": 0,
+    "visual_complexity": 78.57142857142857,
+    "source_document": "Unknown"
+  },
+  "citations": [
+    "Sources:",
+    "Source: PDF Document"
+  ],
+  "ai_director": {
+    "document_persona": "academic",
+    "chosen_style": "educational",
+    "analysis_metadata": {
+      "sections": 5,
+      "concepts": [
+        "condition",
+        "then",
+        "vision",
+        "sugarcrepe",
+        "proof",
+        "similarly",
+        "training",
+        "here",
+        "more",
+        "ours"
+      ],
+      "citations": 96
+    }
+  }
+}
