@@ -10,11 +10,61 @@ import sys
 import json
 import subprocess
 import random
-from pathlib import Path
-import requests
-from playwright.sync_api import sync_playwright
+from pathlib impo                setTimeout(() => {
+                    const stroke = getStroke(coords, {
+                        size: 8,
+                        thinning: 0.9,
+                        smoothing: 0.8,
+                        streamline: 0.6
+                    });
+                    
+                    const pathData = getSvgPathFromStroke(stroke);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', pathData);
+                    
+                    const length = path.getTotalLength ? path.getTotalLength() : 500;
+                    
+                    // Colorful styling
+                    path.style.fill = 'none';
+                    path.style.stroke = color;
+                    path.style.strokeWidth = '1';uests
+from playwright.sync_api imp                setTimeout(() => {
+                    const stroke = getStroke(coords, {
+                        size: 16,
+                        thinning: 0.8,
+                        smoothing: 0.6,
+                        streamline: 0.4,
+                        simulatePressure: true
+                    });
+                    
+                    const pathData = getSvgPathFromStroke(stroke);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', pathData);
+                    
+                    const length = path.getTotalLength ? path.getTotalLength() : 1000;
+                    
+                    // Colorful letter styling
+                    path.style.fill = 'none';
+                    path.style.stroke = color;
+                    path.style.strokeWidth = '2';
 
-from handwritten_letter_generator import HandwrittenLetterGenerator
+from handwritten_letter_generat                setTimeout(() => {
+                    const stroke = getStroke(coords, {
+                        size: 8,
+                        thinning: 0.9,
+                        smoothing: 0.8,
+                        streamline: 0.6
+                    });
+                    
+                    const pathData = getSvgPathFromStroke(stroke);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', pathData);
+                    
+                    const length = path.getTotalLength ? path.getTotalLength() : 500;
+                    
+                    path.style.fill = 'none';
+                    path.style.stroke = color;
+                    path.style.strokeWidth = '1';ttenLetterGenerator
 
 
 GEMINI_API_KEY = "AIzaSyClE_ltlDzUL2CoJxVyZw2y6pohmGQsGko"
